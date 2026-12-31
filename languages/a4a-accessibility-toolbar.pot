@@ -1,0 +1,90 @@
+# Copyright (C) 2026 a4a by WebDHM
+# This file is distributed under the same license as the a4a Accessibility Toolbar plugin.
+msgid ""
+msgstr ""
+"Project-Id-Version: a4a Accessibility Toolbar 0.5.1\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/p\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"POT-Creation-Date: 2026-10-29T06:15:32+00:00\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"X-Generator: WP-CLI 2.12.0\n"
+"X-Domain: a4a-accessibility-toolbar\n"
+
+#. Plugin Name of the plugin
+#: a4a-accessibility-toolbar.php
+msgid "a4a Accessibility Toolbar"
+msgstr ""
+
+#. Description of the plugin
+#: a4a-accessibility-toolbar.php
+msgid "An accessibility toolbar for visitors: text size, line and letter spacing, readable font, high and inverted contrast, grayscale, hide images, underlined links, highlighted headings, strong focus outline, big cursor, reading guide, stop animations. Built to WCAG 2.2 AA. It does not make a site accessible - the site itself has to be."
+msgstr ""
+
+#. Author of the plugin
+#: a4a-accessibility-toolbar.php
+msgid "a4a by WebDHM"
+msgstr ""
+
+#. Author URI of the plugin
+#: a4a-accessibility-toolbar.php
+msgid "https://www.a4a.co.il"
+msgstr ""
+
+#: a4a-accessibility-toolbar.php:32
+msgid "Bottom, on the side where reading starts (right on Hebrew pages, left on English pages)"
+msgstr ""
+
+#: a4a-accessibility-toolbar.php:33
+msgid "Bottom, on the side where reading ends (left on Hebrew pages, right on English pages)"
+msgstr ""
+
+#: a4a-accessibility-toolbar.php:34
+msgid "Bottom right, on every page"
+msgstr ""
+
+#: a4a-accessibility-toolbar.php:35
+msgid "Bottom left, on every page"
+msgstr ""
+
+#: a4a-accessibility-toolbar.php:99
+#: a4a-accessibility-toolbar.php:100
+#: a4a-accessibility-toolbar.php:117
+msgid "Accessibility Toolbar"
+msgstr ""
+
+#: a4a-accessibility-toolbar.php:108
+msgid "Settings"
+msgstr ""
+
+#: a4a-accessibility-toolbar.php:118
+msgid "The toolbar lets visitors adjust how the site is displayed. It does not make the site accessible - the site itself has to be."
+msgstr ""
+
+#: a4a-accessibility-toolbar.php:123
+#: a4a-accessibility-toolbar.php:126
+msgid "Button position"
+msgstr ""
+
+#: a4a-accessibility-toolbar.php:130
+msgid "Pick a corner where the button does not cover other floating buttons (chat, back to top) or content. If they sit on the same side in every language, use a fixed side."
+msgstr ""
+
+#: a4a-accessibility-toolbar.php:135
+msgid "Accessibility statement"
+msgstr ""
+
+#: a4a-accessibility-toolbar.php:139
+msgid "Linked from the toolbar. Found automatically: the page that shows the accessibility statement."
+msgstr ""
+
+#: a4a-accessibility-toolbar.php:141
+msgid "No accessibility statement page was found."
+msgstr ""
+
+#: a4a-accessibility-toolbar.php:142
+msgid "Publish a page with the Accessibility Statement widget or the [ase_statement] shortcode, and the toolbar will link to it."
+msgstr ""
