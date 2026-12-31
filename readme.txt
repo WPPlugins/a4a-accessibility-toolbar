@@ -4,7 +4,7 @@ Tags: accessibility, accessibility toolbar, accessibility widget, a11y, wcag
 Requires at least: 6.0
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 0.6.0
+Stable tag: 0.7.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -101,6 +101,10 @@ Yes. The toolbar is free and licensed under the GPL.
 
 == Changelog ==
 
+= 0.7.0 =
+* The toolbar interface can now be translated into any language through translate.wordpress.org (Hebrew and English are included).
+* Translations load only the visitor's own language instead of bundling every language into the script, so the file stays small no matter how many languages are added.
+
 = 0.6.0 =
 * Renamed internal function, option, transient, filter and settings names to a unique plugin prefix, per the WordPress.org plugin guidelines. Saved settings are migrated automatically on upgrade.
 * Translations are now served through translate.wordpress.org.
@@ -117,6 +121,9 @@ Yes. The toolbar is free and licensed under the GPL.
 * Expanded to a full set of adjustments grouped as Text, Colours & display, and Navigation & reading, including readable font, inverted colours, grayscale, hide images, highlight headings, big cursor and reading guide.
 
 == Upgrade Notice ==
+
+= 0.7.0 =
+Leaner script and full multilingual support through translate.wordpress.org. No settings change.
 
 = 0.6.0 =
 Internal names updated for WordPress.org guideline compliance. Your saved settings are migrated automatically.

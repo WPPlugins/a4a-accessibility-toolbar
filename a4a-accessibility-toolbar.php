@@ -2,7 +2,7 @@
 /**
  * Plugin Name:       a4a Accessibility Toolbar
  * Description:       An accessibility toolbar for visitors: text size, line and letter spacing, readable font, high and inverted contrast, grayscale, hide images, underlined links, highlighted headings, strong focus outline, big cursor, reading guide, stop animations. Built to WCAG 2.2 AA. It does not make a site accessible - the site itself has to be.
- * Version:           0.6.0
+ * Version:           0.7.0
  * Author:            a4a by WebDHM
  * Author URI:        https://www.a4a.co.il
  * License:           GPLv2 or later
@@ -17,7 +17,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'A4ATB_VERSION', '0.6.0' );
+define( 'A4ATB_VERSION', '0.7.0' );
 
 /*
  * Loader: the widget with its config. Settings > Accessibility Toolbar holds the button position;
@@ -83,6 +83,52 @@ foreach ( [ 'save_post_page', 'deleted_post', 'trashed_post' ] as $a4atb_hook ) 
 	} );
 }
 
+/**
+ * Front-end widget UI strings, keyed by the JS string key. English here is the source;
+ * translations come from the site's language pack (translate.wordpress.org). Only the
+ * current locale's set is injected (as window.a4aToolbarI18n), so assets/a4a-toolbar.js
+ * carries English alone and each visitor downloads just their own language.
+ *
+ * The text domain is a string literal in every call on purpose: the i18n tools only
+ * extract __() whose domain is literal. Keys must match EN in assets/a4a-toolbar.js.
+ */
+function a4atb_i18n_strings() {
+	return [
+		'button'        => __( 'Accessibility menu', 'a4a-accessibility-toolbar' ),
+		'label'         => __( 'Accessibility', 'a4a-accessibility-toolbar' ),
+		'title'         => __( 'Accessibility settings', 'a4a-accessibility-toolbar' ),
+		'close'         => __( 'Close', 'a4a-accessibility-toolbar' ),
+		'fontSize'      => __( 'Text size', 'a4a-accessibility-toolbar' ),
+		'smaller'       => __( 'Smaller', 'a4a-accessibility-toolbar' ),
+		'larger'        => __( 'Larger', 'a4a-accessibility-toolbar' ),
+		/* translators: %s is the current text-size percentage, e.g. 150%. */
+		'fontStatus'    => __( 'Text size: %s', 'a4a-accessibility-toolbar' ),
+		'lineSpacing'   => __( 'Line spacing', 'a4a-accessibility-toolbar' ),
+		'letterSpacing' => __( 'Letter spacing', 'a4a-accessibility-toolbar' ),
+		'contrast'      => __( 'High contrast', 'a4a-accessibility-toolbar' ),
+		'links'         => __( 'Underline links', 'a4a-accessibility-toolbar' ),
+		'focus'         => __( 'Strong focus outline', 'a4a-accessibility-toolbar' ),
+		'motion'        => __( 'Stop animations', 'a4a-accessibility-toolbar' ),
+		'readableFont'  => __( 'Readable font', 'a4a-accessibility-toolbar' ),
+		'invert'        => __( 'Inverted colours', 'a4a-accessibility-toolbar' ),
+		'grayscale'     => __( 'Grayscale', 'a4a-accessibility-toolbar' ),
+		'hideImages'    => __( 'Hide images', 'a4a-accessibility-toolbar' ),
+		'headings'      => __( 'Highlight headings', 'a4a-accessibility-toolbar' ),
+		'cursorDark'    => __( 'Big dark cursor', 'a4a-accessibility-toolbar' ),
+		'cursorLight'   => __( 'Big light cursor', 'a4a-accessibility-toolbar' ),
+		'guide'         => __( 'Reading guide', 'a4a-accessibility-toolbar' ),
+		'groupText'     => __( 'Text', 'a4a-accessibility-toolbar' ),
+		'groupDisplay'  => __( 'Colours and display', 'a4a-accessibility-toolbar' ),
+		'groupNav'      => __( 'Navigation and reading', 'a4a-accessibility-toolbar' ),
+		'closed'        => __( 'Accessibility menu closed', 'a4a-accessibility-toolbar' ),
+		'reset'         => __( 'Reset settings', 'a4a-accessibility-toolbar' ),
+		'resetDone'     => __( 'Settings were reset', 'a4a-accessibility-toolbar' ),
+		'statement'     => __( "This site's accessibility statement", 'a4a-accessibility-toolbar' ),
+		'credit'        => __( 'a4a accessibility toolbar', 'a4a-accessibility-toolbar' ),
+		'shortcut'      => __( 'Open and close from anywhere on the page:', 'a4a-accessibility-toolbar' ),
+	];
+}
+
 add_action( 'wp_enqueue_scripts', function () {
 	$statement = a4atb_statement_id();
 	$options   = a4atb_get_options();
@@ -94,6 +140,12 @@ add_action( 'wp_enqueue_scripts', function () {
 
 	wp_enqueue_script( 'a4atb-toolbar', plugins_url( 'assets/a4a-toolbar.js', __FILE__ ), [], A4ATB_VERSION, [ 'in_footer' => true, 'strategy' => 'defer' ] );
 	wp_add_inline_script( 'a4atb-toolbar', 'window.a4aToolbarConfig = ' . wp_json_encode( $config ) . ';', 'before' );
+
+	// Inject only the active locale's UI strings. English is the built-in default in the
+	// script itself, so English sites need nothing extra and no site bundles every language.
+	if ( 0 !== strpos( determine_locale(), 'en' ) ) {
+		wp_add_inline_script( 'a4atb-toolbar', 'window.a4aToolbarI18n = ' . wp_json_encode( a4atb_i18n_strings() ) . ';', 'before' );
+	}
 } );
 
 /* ------------------------------------------------------------------ Settings > Accessibility Toolbar */

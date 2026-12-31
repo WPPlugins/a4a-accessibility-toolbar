@@ -43,6 +43,8 @@
 		offset: 16,
 		tabOrder: 'start',
 		lang: '',
+		dir: '',
+		i18n: null,
 		accessKey: 'a',
 		credit: false,
 	}, window.a4aToolbarConfig || {} );
@@ -51,73 +53,38 @@
 	// up to 200% - WCAG 1.4.4 Resize Text
 	var FONT_STEPS = [ 1, 1.25, 1.5, 1.75, 2 ];
 
-	var STRINGS = {
-		he: {
-			button: 'תפריט נגישות',
-			label: 'נגישות',
-			title: 'התאמות נגישות',
-			close: 'סגירה',
-			fontSize: 'גודל טקסט',
-			smaller: 'הקטנה',
-			larger: 'הגדלה',
-			fontStatus: 'גודל טקסט: %s',
-			lineSpacing: 'ריווח שורות',
-			letterSpacing: 'ריווח אותיות',
-			contrast: 'ניגודיות גבוהה',
-			links: 'קו תחתון לקישורים',
-			focus: 'סימון מיקוד בולט',
-			motion: 'עצירת אנימציות',
-			readableFont: 'גופן קריא',
-			invert: 'ניגודיות הפוכה',
-			grayscale: 'גווני אפור',
-			hideImages: 'הסתרת תמונות',
-			headings: 'הדגשת כותרות',
-			cursorDark: 'סמן גדול כהה',
-			cursorLight: 'סמן גדול בהיר',
-			guide: 'מדריך קריאה',
-			groupText: 'טקסט',
-			groupDisplay: 'צבעים ותצוגה',
-			groupNav: 'ניווט וקריאה',
-			closed: 'תפריט הנגישות נסגר',
-			reset: 'איפוס הגדרות',
-			resetDone: 'ההגדרות אופסו',
-			statement: 'הצהרת הנגישות של האתר',
-			credit: 'סרגל הנגישות של a4a',
-			shortcut: 'פתיחה וסגירה מכל מקום בדף:',
-		},
-		en: {
-			button: 'Accessibility menu',
-			label: 'Accessibility',
-			title: 'Accessibility settings',
-			close: 'Close',
-			fontSize: 'Text size',
-			smaller: 'Smaller',
-			larger: 'Larger',
-			fontStatus: 'Text size: %s',
-			lineSpacing: 'Line spacing',
-			letterSpacing: 'Letter spacing',
-			contrast: 'High contrast',
-			links: 'Underline links',
-			focus: 'Strong focus outline',
-			motion: 'Stop animations',
-			readableFont: 'Readable font',
-			invert: 'Inverted colours',
-			grayscale: 'Grayscale',
-			hideImages: 'Hide images',
-			headings: 'Highlight headings',
-			cursorDark: 'Big dark cursor',
-			cursorLight: 'Big light cursor',
-			guide: 'Reading guide',
-			groupText: 'Text',
-			groupDisplay: 'Colours and display',
-			groupNav: 'Navigation and reading',
-			closed: 'Accessibility menu closed',
-			reset: 'Reset settings',
-			resetDone: 'Settings were reset',
-			statement: 'This site\'s accessibility statement',
-			credit: 'a4a accessibility toolbar',
-			shortcut: 'Open and close from anywhere on the page:',
-		},
+	var EN = {
+		button: 'Accessibility menu',
+		label: 'Accessibility',
+		title: 'Accessibility settings',
+		close: 'Close',
+		fontSize: 'Text size',
+		smaller: 'Smaller',
+		larger: 'Larger',
+		fontStatus: 'Text size: %s',
+		lineSpacing: 'Line spacing',
+		letterSpacing: 'Letter spacing',
+		contrast: 'High contrast',
+		links: 'Underline links',
+		focus: 'Strong focus outline',
+		motion: 'Stop animations',
+		readableFont: 'Readable font',
+		invert: 'Inverted colours',
+		grayscale: 'Grayscale',
+		hideImages: 'Hide images',
+		headings: 'Highlight headings',
+		cursorDark: 'Big dark cursor',
+		cursorLight: 'Big light cursor',
+		guide: 'Reading guide',
+		groupText: 'Text',
+		groupDisplay: 'Colours and display',
+		groupNav: 'Navigation and reading',
+		closed: 'Accessibility menu closed',
+		reset: 'Reset settings',
+		resetDone: 'Settings were reset',
+		statement: 'This site\'s accessibility statement',
+		credit: 'a4a accessibility toolbar',
+		shortcut: 'Open and close from anywhere on the page:',
 	};
 
 	// On/off features: state key -> class on <html>, group in the dialog, and a feature that
@@ -143,10 +110,18 @@
 	var accessKey = /^[a-z0-9]$/i.test( config.accessKey ) ? config.accessKey.toUpperCase() : '';
 	var shortcut = accessKey ? 'Alt+' + accessKey : '';
 
-	var pageLang = ( config.lang || document.documentElement.lang || 'he' ).toLowerCase();
-	var lang = 0 === pageLang.indexOf( 'he' ) ? 'he' : 'en';
-	var t = STRINGS[ lang ];
-	var dir = 'he' === lang ? 'rtl' : 'ltr';
+	var pageLang = ( config.lang || document.documentElement.lang || 'en' ).toLowerCase();
+	var lang = pageLang.split( '-' )[ 0 ] || 'en';
+	var dir = config.dir || ( /^(he|iw|ar|fa|ur|yi|ps|dv|ckb|sd|ug)/.test( lang ) ? 'rtl' : 'ltr' );
+	// Translations for the active locale ONLY, injected by the host: on WordPress the
+	// plugin sets window.a4aToolbarI18n for the current site language; a standalone host
+	// can pass config.i18n. English is the built-in source and the fallback, so the core
+	// file never carries more than one language and each visitor loads just theirs.
+	var I18N = ( config.i18n && 'object' === typeof config.i18n ? config.i18n : null ) || window.a4aToolbarI18n || {};
+	var t = {};
+	Object.keys( EN ).forEach( function ( k ) {
+		t[ k ] = ( null != I18N[ k ] ? I18N[ k ] : EN[ k ] );
+	} );
 
 	/* ------------------------------------------------------------ state */
 
